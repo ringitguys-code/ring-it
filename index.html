@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RING IT | متجر الإكسسوارات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font-size:28px;font-weight:bold;letter-spacing:3px;color:#d7b66b}
+nav a{color:#ddd;text-decoration:none;margin:0 10px}
+.hero{text-align:center;padding:85px 15px;background:linear-gradient(120deg,#171717,#303030)}
+.hero h1{font-size:45px;margin:10px}
+.hero p{color:#ccc;font-size:17px}
+.btn{display:inline-block;background:#c5a45e;color:#111;padding:13px 28px;text-decoration:none;border-radius:4px;font-weight:bold;margin-top:15px}
+section{padding:45px 7%}
+h2{text-align:center;color:#d7b66b}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
+.card{background:#1d1d1d;border:1px solid #333;border-radius:8px;overflow:hidden;text-align:center;padding-bottom:20px}
+.card img{width:100%;height:210px;object-fit:cover}
+.card h3{margin:15px 5px 8px}
+.price{color:#d7b66b;font-weight:bold}
+.card button{background:#c5a45e;border:0;padding:11px 20px;margin-top:10px;border-radius:4px;font-weight:bold}
+footer{text-align:center;padding:30px;background:#080808;color:#aaa}
+@media(max-width:600px){.hero h1{font-size:32px}header{padding:18px 4%}nav a{margin:0 4px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">RING IT.</div>
+<nav>
+<a href="#home">الرئيسية</a>
+<a href="#men">رجال</a>
+<a href="#women">نساء</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<p>YOUR STYLE. YOUR IDENTITY.</p>
+<h1>التفاصيل تصنع الفرق</h1>
+<p>اكتشف مجموعتنا المميزة من الخواتم والإكسسوارات.</p>
+<a href="#men" class="btn">اكتشف المجموعة</a>
+</div>
+
+<section id="men">
+<h2>إكسسوارات الرجال</h2>
+<div class="products">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="خاتم رجالي">
+<h3>خاتم فضي كلاسيكي</h3>
+<p class="price">450 DA</p>
+<button onclick="order('خاتم فضي كلاسيكي')">اطلب الآن</button>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500" alt="إكسسوار">
+<h3>إكسسوار أنيق</h3>
+<p class="price">350 DA</p>
+<button onclick="order('إكسسوار أنيق')">اطلب الآن</button>
+</div>
+</div>
+</section>
+
+<section id="women">
+<h2>إكسسوارات النساء</h2>
+<div class="products">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="خاتم نسائي">
+<h3>خاتم ذهبي أنيق</h3>
+<p class="price">500 DA</p>
+<button onclick="order('خاتم ذهبي أنيق')">اطلبي الآن</button>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500" alt="مجوهرات">
+<h3>خاتم مميز</h3>
+<p class="price">400 DA</p>
+<button onclick="order('خاتم مميز')">اطلبي الآن</button>
+</div>
+</div>
+</section>
+
+<footer>
+<h3>RING IT.</h3>
+<p>Elegance in every detail.</p>
+<p>© 2026 RING IT. All rights reserved.</p>
+</footer>
+
+<script>
+function order(product){
+const phone="213XXXXXXXXX";
+const message="السلام عليكم، أريد طلب: "+product;
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+</body>
+  </html>
+
