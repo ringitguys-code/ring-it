@@ -4,96 +4,306 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RING IT | متجر الإكسسوارات</title>
+<meta name="theme-color" content="#101010">
+<title>RING IT | Elegance in Every Detail</title>
+
 <style>
+:root{
+--black:#101010;
+--card:#1b1b1b;
+--gold:#c9a45c;
+--silver:#c5c5c5;
+--white:#fff;
+--muted:#aaa;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
-.logo{font-size:28px;font-weight:bold;letter-spacing:3px;color:#d7b66b}
-nav a{color:#ddd;text-decoration:none;margin:0 10px}
-.hero{text-align:center;padding:85px 15px;background:linear-gradient(120deg,#171717,#303030)}
-.hero h1{font-size:45px;margin:10px}
-.hero p{color:#ccc;font-size:17px}
-.btn{display:inline-block;background:#c5a45e;color:#111;padding:13px 28px;text-decoration:none;border-radius:4px;font-weight:bold;margin-top:15px}
-section{padding:45px 7%}
-h2{text-align:center;color:#d7b66b}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
-.card{background:#1d1d1d;border:1px solid #333;border-radius:8px;overflow:hidden;text-align:center;padding-bottom:20px}
-.card img{width:100%;height:210px;object-fit:cover}
-.card h3{margin:15px 5px 8px}
-.price{color:#d7b66b;font-weight:bold}
-.card button{background:#c5a45e;border:0;padding:11px 20px;margin-top:10px;border-radius:4px;font-weight:bold}
-footer{text-align:center;padding:30px;background:#080808;color:#aaa}
-@media(max-width:600px){.hero h1{font-size:32px}header{padding:18px 4%}nav a{margin:0 4px;font-size:13px}}
+html{scroll-behavior:smooth}
+body{
+margin:0;background:var(--black);color:var(--white);
+font-family:Arial,sans-serif;
+}
+a{text-decoration:none;color:inherit}
+header{
+height:75px;padding:0 7%;
+display:flex;align-items:center;
+justify-content:space-between;
+border-bottom:1px solid #303030;
+position:sticky;top:0;background:#101010f5;z-index:10;
+}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+nav{display:flex;gap:23px;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{
+min-height:420px;display:flex;align-items:center;
+justify-content:center;text-align:center;padding:50px 20px;
+background:linear-gradient(90deg,#000b,#0008),
+url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=1400') center/cover;
+}
+.hero small{color:var(--gold);letter-spacing:4px}
+.hero h1{font-size:clamp(35px,7vw,65px);margin:20px 0}
+.hero p{color:#ddd;line-height:2}
+.gold-btn{
+display:inline-block;background:var(--gold);color:#111;
+padding:14px 28px;border-radius:3px;font-weight:bold;
+margin-top:15px;
+}
+.features{
+display:grid;grid-template-columns:repeat(3,1fr);
+text-align:center;padding:25px 5%;gap:15px;
+border-bottom:1px solid #292929;
+}
+.feature{color:var(--silver);font-size:13px}
+.feature strong{display:block;color:var(--gold);margin-bottom:7px}
+section{padding:55px 7%}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{color:var(--gold);font-size:28px}
+.section-title p{color:var(--muted);font-size:14px}
+.filters{
+display:flex;justify-content:center;gap:10px;
+flex-wrap:wrap;margin:25px 0;
+}
+.filters button{
+background:#222;color:#ddd;border:1px solid #444;
+padding:10px 20px;border-radius:25px;cursor:pointer;
+}
+.filters button.active,.filters button:hover{
+background:var(--gold);color:#111;border-color:var(--gold)
+}
+.search{
+display:block;width:min(100%,400px);margin:20px auto;
+padding:14px;border:1px solid #444;border-radius:5px;
+background:#1b1b1b;color:white;outline:none;
+}
+.products{
+display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.card{
+background:var(--card);border:1px solid #303030;
+border-radius:7px;overflow:hidden;transition:.25s;
+}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card img{width:100%;height:230px;object-fit:cover;display:block}
+.card-content{padding:15px}
+.card h3{font-size:16px;margin:5px 0 10px}
+.card p{color:var(--muted);font-size:13px;min-height:30px}
+.price{color:var(--gold);font-size:18px;font-weight:bold}
+.order{
+width:100%;padding:12px;border:0;border-radius:4px;
+background:#c9a45c;color:#111;font-weight:bold;
+cursor:pointer;margin-top:10px;font-size:14px;
+}
+.order:hover{background:#e4c783}
+.no-results{grid-column:1/-1;text-align:center;color:#aaa}
+.about{text-align:center;background:#171717}
+.about p{color:#bbb;line-height:2;max-width:650px;margin:auto}
+.contact{text-align:center}
+footer{
+background:#080808;text-align:center;padding:30px 15px;
+border-top:1px solid #292929;color:#999;font-size:13px;
+}
+footer .logo{margin-bottom:15px}
+@media(max-width:900px){.products{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){
+header{padding:0 4%;height:65px}
+.logo{font-size:23px}
+nav{gap:12px;font-size:12px}
+.hero{min-height:350px}
+.features{padding:20px 2%;gap:7px}
+.feature{font-size:11px}
+section{padding:40px 4%}
+.products{gap:12px}
+.card img{height:175px}
+.card-content{padding:11px}
+.card h3{font-size:14px}
+.price{font-size:16px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">RING IT.</div>
+<a href="#home" class="logo">RING IT.</a>
 <nav>
 <a href="#home">الرئيسية</a>
-<a href="#men">رجال</a>
-<a href="#women">نساء</a>
+<a href="#products">المنتجات</a>
+<a href="#about">من نحن</a>
 </nav>
 </header>
 
+<main>
 <div class="hero" id="home">
-<p>YOUR STYLE. YOUR IDENTITY.</p>
-<h1>التفاصيل تصنع الفرق</h1>
-<p>اكتشف مجموعتنا المميزة من الخواتم والإكسسوارات.</p>
-<a href="#men" class="btn">اكتشف المجموعة</a>
+<div>
+<small>RING IT COLLECTION</small>
+<h1>أناقتك تبدأ من التفاصيل</h1>
+<p>اكتشف تشكيلة مميزة من الخواتم والإكسسوارات<br>
+للرجال والنساء بأسعار تناسبك.</p>
+<a href="#products" class="gold-btn">اكتشف مجموعتنا</a>
+</div>
 </div>
 
-<section id="men">
-<h2>إكسسوارات الرجال</h2>
-<div class="products">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="خاتم رجالي">
-<h3>خاتم فضي كلاسيكي</h3>
-<p class="price">450 DA</p>
-<button onclick="order('خاتم فضي كلاسيكي')">اطلب الآن</button>
+<div class="features">
+<div class="feature"><strong>✦ جودة مميزة</strong>تصاميم مختارة</div>
+<div class="feature"><strong>✦ أسعار مناسبة</strong>أناقة بسعر مناسب</div>
+<div class="feature"><strong>✦ طلب سهل</strong>عبر WhatsApp</div>
 </div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=500" alt="إكسسوار">
-<h3>إكسسوار أنيق</h3>
-<p class="price">350 DA</p>
-<button onclick="order('إكسسوار أنيق')">اطلب الآن</button>
+
+<section id="products">
+<div class="section-title">
+<h2>اكتشف مجموعتنا</h2>
+<p>اختر القطعة التي تعبر عن أسلوبك</p>
 </div>
+
+<input class="search" id="search" type="search"
+placeholder="ابحث عن منتج..." oninput="renderProducts()">
+
+<div class="filters">
+<button class="active" onclick="setFilter('all',this)">الكل</button>
+<button onclick="setFilter('men',this)">الرجال</button>
+<button onclick="setFilter('women',this)">النساء</button>
 </div>
+
+<div class="products" id="productsGrid"></div>
 </section>
 
-<section id="women">
-<h2>إكسسوارات النساء</h2>
-<div class="products">
-<div class="card">
-<img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500" alt="خاتم نسائي">
-<h3>خاتم ذهبي أنيق</h3>
-<p class="price">500 DA</p>
-<button onclick="order('خاتم ذهبي أنيق')">اطلبي الآن</button>
+<section class="about" id="about">
+<div class="section-title">
+<h2>RING IT.</h2>
+<p>Elegance in Every Detail</p>
 </div>
-<div class="card">
-<img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500" alt="مجوهرات">
-<h3>خاتم مميز</h3>
-<p class="price">400 DA</p>
-<button onclick="order('خاتم مميز')">اطلبي الآن</button>
-</div>
+<p>
+نؤمن أن الإكسسوارات ليست مجرد تفاصيل،
+بل هي لمسة تعكس شخصيتك وأناقتك.
+اكتشف مجموعتنا واجعل أسلوبك مميزاً.
+</p>
+</section>
+
+<section class="contact">
+<div class="section-title">
+<h2>هل أعجبك أحد منتجاتنا؟</h2>
+<p>تواصل معنا عبر WhatsApp لإتمام طلبك.</p>
+<a class="gold-btn" id="contactButton" href="#">تواصل معنا</a>
 </div>
 </section>
+</main>
 
 <footer>
-<h3>RING IT.</h3>
-<p>Elegance in every detail.</p>
-<p>© 2026 RING IT. All rights reserved.</p>
+<div class="logo">RING IT.</div>
+<p>YOUR STYLE. YOUR IDENTITY.</p>
+<p>© 2026 RING IT. جميع الحقوق محفوظة.</p>
 </footer>
 
 <script>
-function order(product){
-const phone="213XXXXXXXXX";
-const message="السلام عليكم، أريد طلب: "+product;
-window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
-}
-</script>
-</body>
-  </html>
+// ضع رقم WhatsApp الخاص بك هنا
+// مثال: 213555123456
+const WHATSAPP_NUMBER = "213XXXXXXXXX";
 
+// يمكنك تعديل المنتجات وإضافة منتجات جديدة هنا
+const products = [
+{
+name:"خاتم فضي كلاسيكي",
+category:"men",
+price:450,
+image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600",
+description:"تصميم أنيق للرجل العصري"
+},
+{
+name:"خاتم رجالي مميز",
+category:"men",
+price:400,
+image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600",
+description:"لمسة فخامة في كل مناسبة"
+},
+{
+name:"إكسسوار رجالي",
+category:"men",
+price:350,
+image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=600",
+description:"أناقة بسيطة ومميزة"
+},
+{
+name:"خاتم ذهبي أنيق",
+category:"women",
+price:500,
+image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600",
+description:"جمال يكتمل بالتفاصيل"
+},
+{
+name:"خاتم نسائي عصري",
+category:"women",
+price:450,
+image:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600",
+description:"تصميم يليق بإطلالتك"
+},
+{
+name:"إكسسوار نسائي",
+category:"women",
+price:400,
+image:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600",
+description:"لمسة أنثوية راقية"
+}
+];
+
+let currentFilter = "all";
+
+function renderProducts(){
+const query=document.getElementById("search").value.trim().toLowerCase();
+const grid=document.getElementById("productsGrid");
+
+const filtered=products.filter(p=>{
+const matchesCategory=currentFilter==="all"||p.category===currentFilter;
+const matchesSearch=p.name.toLowerCase().includes(query);
+return matchesCategory&&matchesSearch;
+});
+
+if(!filtered.length){
+grid.innerHTML='<div class="no-results">لا توجد منتجات مطابقة لبحثك.</div>';
+return;
+}
+
+grid.innerHTML=filtered.map(p=>`
+<div class="card">
+<img src="${p.image}" alt="${p.name}" loading="lazy">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p>${p.description}</p>
+<div class="price">${p.price} DA</div>
+<button class="order" onclick="orderProduct('${p.name}',${p.price})">
+اطلب عبر WhatsApp
+</button>
+</div>
+</div>
+`).join("");
+}
+
+function setFilter(filter,button){
+currentFilter=filter;
+document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+renderProducts();
+}
+
+function orderProduct(name,price){
+if(WHATSAPP_NUMBER==="213XXXXXXXXX"){
+alert("يرجى إضافة رقم WhatsApp الخاص بالمتجر داخل الكود أولاً.");
+return;
+}
+const message=`السلام عليكم، أريد طلب المنتج: ${name}\nالسعر: ${price} دج\nهل المنتج متوفر؟`;
+const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
+window.open(url,"_blank");
+}
+
+document.getElementById("contactButton").addEventListener("click",function(e){
+e.preventDefault();
+if(WHATSAPP_NUMBER==="213XXXXXXXXX"){
+alert("يرجى إضافة رقم WhatsApp الخاص بالمتجر داخل الكود أولاً.");
+return;
+}
+window.open("https://wa.me/"+WHATSAPP_NUMBER,"_blank");
+});
+
+renderProducts();
+</script>
+
+</body>
+</html>
